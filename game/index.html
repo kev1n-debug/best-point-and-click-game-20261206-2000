@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lantern — a point and click game</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" class="unlit">
+    <img id="scene" src="./assets/scene.jpg" alt="Mira's cottage at Greyhook: a brass lantern hangs dark over a wooden table, a cupboard to the left, a round window showing the lighthouse and the sea, a fireplace and a sleeping orange cat to the right.">
+    <div id="darkVeil" aria-hidden="true"></div>
+    <div id="lampGlow" aria-hidden="true"></div>
+    <div id="beam" aria-hidden="true"></div>
+
+    <header id="titlePlaque">
+      <h1>The Last Lantern</h1>
+      <p id="objective">Light the lamp before the Merryweather reaches the rocks.</p>
+    </header>
+
+    <div id="hotspots">
+      <button class="hotspot" id="hs-lantern" data-hotspot="lantern" style="left:44%;top:22%;width:16%;height:56%" aria-label="Lantern"><span class="spark" aria-hidden="true"></span><span class="tag">Lantern</span></button>
+      <button class="hotspot" id="hs-cupboard" data-hotspot="cupboard" style="left:8%;top:30%;width:32%;height:56%" aria-label="Cupboard"><span class="spark" aria-hidden="true"></span><span class="tag">Cupboard</span></button>
+      <button class="hotspot" id="hs-cat" data-hotspot="cat" style="left:82%;top:76%;width:14%;height:12%" aria-label="Biscuit the cat"><span class="spark" aria-hidden="true"></span><span class="tag">Biscuit</span></button>
+      <button class="hotspot" id="hs-mantel" data-hotspot="mantel" style="left:73%;top:48%;width:22%;height:10%" aria-label="Mantel"><span class="spark" aria-hidden="true"></span><span class="tag">Mantel</span></button>
+      <button class="hotspot" id="hs-window" data-hotspot="window" style="left:74%;top:6%;width:22%;height:42%" aria-label="Window"><span class="spark" aria-hidden="true"></span><span class="tag">Window</span></button>
+      <button class="hotspot" id="hs-mira" data-hotspot="mira" style="left:62%;top:30%;width:18%;height:56%" aria-label="Mira"><span class="spark" aria-hidden="true"></span><span class="tag">Mira</span></button>
+    </div>
+
+    <div id="winBanner" hidden>
+      <p class="win-kicker">The lamp is lit</p>
+      <h2>THE LIGHT IS BACK</h2>
+      <p class="win-text">The Merryweather turns for the harbor. Greyhook keeps its promise.</p>
+      <button id="playAgain" type="button">Play again</button>
+    </div>
+
+    <footer id="bottomBar">
+      <div id="dialogue" role="status" aria-live="polite">
+        <span id="speaker">Narrator</span>
+        <p id="line"></p>
+      </div>
+      <div id="inventory" aria-label="Satchel">
+        <span id="inventoryLabel">Satchel</span>
+        <div id="slots"></div>
+        <span id="inventoryHint">Click an item, then a hotspot. Keys 1-3 select.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="./js/state.js"></script>
+<script src="./js/dialogue.js"></script>
+<script src="./js/hotspots.js"></script>
+<script src="./js/inventory.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
